@@ -32,7 +32,7 @@ import bullLogo from './assets/bull.png';
 
 // --- Components ---
 
-const BrandLogo: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> = ({ className = "", size = 'md' }) => {
+const BrandLogo: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg'; expanded?: boolean }> = ({ className = "", size = 'md', expanded = false }) => {
   const sizes = {
     sm: {
       wrapper: "gap-2.5",
@@ -56,15 +56,21 @@ const BrandLogo: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> = (
 
   const current = sizes[size];
 
+  const imageClass = expanded
+    ? "h-16 md:h-24 w-auto object-contain flex-shrink-0 drop-shadow-[0_0_22px_rgba(225,29,72,0.32)] translate-y-2 md:translate-y-4 transition-all duration-500"
+    : `${current.image} object-contain flex-shrink-0 drop-shadow-[0_0_18px_rgba(225,29,72,0.18)] transition-all duration-500`;
+
   return (
     <div className={`flex items-center ${current.wrapper} ${className}`}>
-      <img
-        src={bullLogo}
-        alt="Sport Fitness"
-        className={`${current.image} object-contain flex-shrink-0 drop-shadow-[0_0_18px_rgba(225,29,72,0.18)]`}
-      />
+      <div className={`relative flex-shrink-0 overflow-visible ${expanded ? 'mr-1 md:mr-2' : ''}`}>
+        <img
+          src={bullLogo}
+          alt="Sport Fitness"
+          className={imageClass}
+        />
+      </div>
 
-      <div className="flex flex-col justify-center min-w-0">
+      <div className="flex flex-col justify-center min-w-0 transition-all duration-500">
         <span className={`${current.title} font-display font-black tracking-tighter uppercase leading-none whitespace-nowrap`}>
           Sport <span className="text-primary">Fitness</span>
         </span>
@@ -86,7 +92,15 @@ const ScrollToTop = () => {
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 48);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navItems = [
     { path: '/', label: 'Início' },
@@ -103,10 +117,10 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-dark/85 backdrop-blur-xl border-b border-white/5 transition-all duration-500">
-      <div className="max-w-7xl mx-auto px-4 md:px-5 h-18 md:h-20 flex items-center justify-between gap-4">
-        <Link to="/" className="group flex-shrink-0 transition-transform duration-300 active:scale-95 min-w-0">
-          <BrandLogo size="md" />
+    <header className={`fixed top-0 left-0 right-0 z-50 bg-dark/85 backdrop-blur-xl border-b border-white/5 transition-all duration-500 overflow-visible ${isScrolled ? 'shadow-lg shadow-black/20' : ''}`}>
+      <div className={`max-w-7xl mx-auto px-4 md:px-5 flex items-center justify-between gap-4 transition-all duration-500 ${isScrolled ? 'h-18 md:h-20' : 'h-20 md:h-24'}`}>
+        <Link to="/" className="group flex-shrink-0 transition-transform duration-300 active:scale-95 min-w-0 overflow-visible">
+          <BrandLogo size="md" expanded={!isScrolled} />
         </Link>
 
         {/* Desktop Nav */}
