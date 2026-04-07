@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { UNITS, MODALITIES } from '../data';
-import { homeImages } from '../assets';
 
 const Home = () => {
   // Get 3 featured units
@@ -28,10 +27,11 @@ const Home = () => {
       <section className="relative min-h-[80vh] md:min-h-screen flex items-start pt-24 md:pt-36 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src={homeImages.hero} 
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
             alt="Sport Fitness Training" 
             className="w-full h-full object-cover scale-105"
-                      />
+            referrerPolicy="no-referrer"
+          />
           <div className="absolute inset-0 bg-black/60 bg-gradient-to-r from-black/95 via-black/50 to-transparent"></div>
         </div>
 
@@ -82,10 +82,11 @@ const Home = () => {
                 className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]"
               >
                 <img 
-                  src={homeImages.institutional} 
+                  src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop" 
                   alt="Nossa Rede" 
                   className="w-full h-full object-cover"
-                                  />
+                  referrerPolicy="no-referrer"
+                />
                 <div className="absolute bottom-6 left-6 bg-red-600 text-white p-6 rounded-2xl shadow-xl">
                   <div className="text-4xl font-black">7+</div>
                   <div className="text-xs uppercase font-bold tracking-widest">Unidades no RJ</div>
@@ -150,7 +151,7 @@ const Home = () => {
               >
                 <div className="h-56 overflow-hidden relative">
                   <img 
-                    src={unit.image} 
+                    src={`https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1975&auto=format&fit=crop&sig=${idx}`} 
                     alt={unit.name} 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
                     referrerPolicy="no-referrer" 

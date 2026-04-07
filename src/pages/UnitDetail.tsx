@@ -67,10 +67,11 @@ const UnitDetail = () => {
       <section className="relative h-[60vh] flex items-end overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src={unit.image} 
+            src={`https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop&sig=${unit.id}`} 
             alt={unit.name} 
             className="w-full h-full object-cover"
-                      />
+            referrerPolicy="no-referrer"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         </div>
         

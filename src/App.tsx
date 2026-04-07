@@ -28,24 +28,50 @@ import Contact from './pages/Contact';
 import Schedules from './pages/Schedules';
 import Pricing from './pages/Pricing';
 import { UNITS, MODALITIES, Unit, Modality } from './data';
-import { brandAssets } from './assets';
+import bullLogo from './assets/bull.png';
 
 // --- Components ---
 
 const BrandLogo: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> = ({ className = "", size = 'md' }) => {
   const sizes = {
-    sm: 'h-9 md:h-10 max-w-[148px] md:max-w-[164px]',
-    md: 'h-11 md:h-12 max-w-[176px] md:max-w-[208px]',
-    lg: 'h-14 md:h-16 max-w-[220px] md:max-w-[260px]',
+    sm: {
+      wrapper: "gap-2.5",
+      image: "h-8 w-auto",
+      title: "text-base",
+      subtext: "text-[6px] tracking-[0.35em]"
+    },
+    md: {
+      wrapper: "gap-3",
+      image: "h-11 md:h-12 w-auto",
+      title: "text-xl md:text-2xl",
+      subtext: "text-[7px] md:text-[8px] tracking-[0.42em]"
+    },
+    lg: {
+      wrapper: "gap-4",
+      image: "h-14 md:h-16 w-auto",
+      title: "text-3xl md:text-4xl",
+      subtext: "text-[9px] md:text-[10px] tracking-[0.42em]"
+    }
   };
 
+  const current = sizes[size];
+
   return (
-    <div className={`flex items-center ${className}`}>
+    <div className={`flex items-center ${current.wrapper} ${className}`}>
       <img
-        src={brandAssets.emblem}
+        src={bullLogo}
         alt="Sport Fitness"
-        className={`${sizes[size]} w-auto object-contain drop-shadow-[0_0_20px_rgba(239,68,68,0.18)]`}
+        className={`${current.image} object-contain flex-shrink-0 drop-shadow-[0_0_18px_rgba(225,29,72,0.18)]`}
       />
+
+      <div className="flex flex-col justify-center min-w-0">
+        <span className={`${current.title} font-display font-black tracking-tighter uppercase leading-none whitespace-nowrap`}>
+          Sport <span className="text-primary">Fitness</span>
+        </span>
+        <span className={`${current.subtext} font-black uppercase text-white/30 leading-none mt-1 hidden sm:block whitespace-nowrap`}>
+          Rede de Academias
+        </span>
+      </div>
     </div>
   );
 };
@@ -77,14 +103,14 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-xl border-b border-white/5 transition-all duration-500">
-      <div className="max-w-7xl mx-auto px-4 h-16 md:h-18 flex items-center justify-between">
-        <Link to="/" className="group py-1 transition-transform duration-300 active:scale-95">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-dark/85 backdrop-blur-xl border-b border-white/5 transition-all duration-500">
+      <div className="max-w-7xl mx-auto px-4 md:px-5 h-18 md:h-20 flex items-center justify-between gap-4">
+        <Link to="/" className="group flex-shrink-0 transition-transform duration-300 active:scale-95 min-w-0">
           <BrandLogo size="md" />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2 flex-shrink-0">
           {navItems.map((item) => (
             <Link
               key={item.path}
@@ -162,11 +188,11 @@ const Footer: React.FC = () => (
             A maior rede de academias da região. Transformando vidas através do esporte e da saúde com infraestrutura de ponta e profissionais qualificados.
           </p>
           <div className="flex gap-4">
-            <a href="https://www.instagram.com/redesportfitnessacademia/" target="_blank" rel="noopener noreferrer" className="bg-white/5 p-4 rounded-2xl hover:bg-primary transition-all">
+            <a href="#" className="bg-white/5 p-4 rounded-2xl hover:bg-primary transition-all">
               <Instagram size={24} />
             </a>
-            <a href="mailto:contatocrieativemarketing@gmail.com" className="bg-white/5 p-4 rounded-2xl hover:bg-primary transition-all">
-              <Mail size={24} />
+            <a href="#" className="bg-white/5 p-4 rounded-2xl hover:bg-primary transition-all">
+              <MessageCircle size={24} />
             </a>
           </div>
         </div>

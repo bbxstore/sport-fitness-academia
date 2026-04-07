@@ -10,8 +10,6 @@ export interface PricePlan {
   isPopular?: boolean;
 }
 
-import { unitImages } from './assets';
-
 export interface Unit {
   id: string;
   name: string;
@@ -19,7 +17,6 @@ export interface Unit {
   whatsapp: string;
   instagram?: string;
   description: string;
-  image: string;
   schedules: Schedule[];
   pricing: PricePlan[];
   modalities: string[]; // IDs of modalities offered
@@ -67,7 +64,6 @@ export const UNITS: Unit[] = [
     address: 'Rua Gustavo Riedel, 230 - Engenho de Dentro',
     whatsapp: '5521980323306',
     description: 'Nossa unidade no coração do Engenho de Dentro, com amplo espaço e equipamentos de última geração.',
-    image: unitImages['engenho-de-dentro'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'funcional', 'cross-training', 'ritmos', 'fitdance', 'hiit', 'jiu-jitsu', 'grappling', 'jiu-jitsu-infantil', 'pilates', 'natacao', 'hidroginastica']
@@ -78,7 +74,6 @@ export const UNITS: Unit[] = [
     address: 'Estrada Adhemar Bebiano, 4801 - Engenho da Rainha',
     whatsapp: '5521992396934',
     description: 'Unidade estratégica no Engenho da Rainha, focada em resultados e bem-estar.',
-    image: unitImages['engenho-da-rainha'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'jump', 'zumba', 'step-gap']
@@ -89,7 +84,6 @@ export const UNITS: Unit[] = [
     address: 'Rua General Sampaio, 58, Sobreloja 101 e 201 - Caju',
     whatsapp: '5521959356393',
     description: 'A Sport Fitness Caju oferece o melhor custo-benefício da região com infraestrutura completa.',
-    image: unitImages['caju'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'zumba', 'localizada', 'muay-thai']
@@ -100,7 +94,6 @@ export const UNITS: Unit[] = [
     address: 'Travessa Mendes da Silva, 60 - Maria da Graça',
     whatsapp: '5521994893942',
     description: 'Treine com os melhores profissionais em Maria da Graça. Ambiente motivador e seguro.',
-    image: unitImages['maria-da-graca'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'funcional', 'ritmos', 'hiit', 'step-gap', 'muay-thai', 'judo-infantil']
@@ -111,7 +104,6 @@ export const UNITS: Unit[] = [
     address: 'Av. João Ribeiro, 369 - Pilares, Rio de Janeiro',
     whatsapp: '5521976601341',
     description: 'Unidade Pilares: sua dose diária de saúde e performance perto de casa.',
-    image: unitImages['pilares'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'jump', 'zumba', 'localizada', 'kickboxing']
@@ -122,7 +114,6 @@ export const UNITS: Unit[] = [
     address: 'Rua Piauí, 67 - Todos os Santos',
     whatsapp: '5521993731378',
     description: 'Excelência em atendimento e equipamentos modernos em Todos os Santos.',
-    image: unitImages['todos-os-santos'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'fitdance', 'alongamento', 'cross-training', 'muay-thai']
@@ -133,7 +124,6 @@ export const UNITS: Unit[] = [
     address: 'Rua Barão do Bom Retiro, 1610',
     whatsapp: '5521991089715',
     description: 'A unidade Grajaú traz o conceito Sport Fitness para um dos bairros mais tradicionais do Rio.',
-    image: unitImages['grajau'],
     schedules: DEFAULT_SCHEDULES,
     pricing: DEFAULT_PRICING,
     modalities: ['musculacao', 'funcional', 'ritmos', 'alongamento', 'cross-training', 'jiu-jitsu', 'jiu-jitsu-infantil', 'judo-infantil', 'pilates', 'pole-dance', 'stiletto']

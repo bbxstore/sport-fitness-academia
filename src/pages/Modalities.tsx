@@ -28,7 +28,6 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { MODALITIES, UNITS } from '../data';
-import { modalityGroupImages } from '../assets';
 
 const iconMap: Record<string, React.ReactNode> = {
   Dumbbell: <Dumbbell size={24} />,
@@ -55,7 +54,7 @@ const groupDefinitions = [
     description: 'A base do seu treinamento físico com foco em força e hipertrofia.',
     icon: <Dumbbell size={32} />,
     color: 'from-red-600 to-red-900',
-    image: modalityGroupImages['main-training']
+    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop'
   },
   { 
     id: 'group-classes', 
@@ -63,7 +62,7 @@ const groupDefinitions = [
     description: 'Energia em grupo, cardio e diversão para queimar calorias.',
     icon: <Users size={32} />,
     color: 'from-orange-600 to-orange-900',
-    image: modalityGroupImages['group-classes']
+    image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1000&auto=format&fit=crop'
   },
   { 
     id: 'martial-arts', 
@@ -71,7 +70,7 @@ const groupDefinitions = [
     description: 'Disciplina, técnica e defesa pessoal com os melhores mestres.',
     icon: <Swords size={32} />,
     color: 'from-blue-600 to-blue-900',
-    image: modalityGroupImages['martial-arts']
+    image: 'https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?q=80&w=1000&auto=format&fit=crop'
   },
   { 
     id: 'kids', 
@@ -79,7 +78,7 @@ const groupDefinitions = [
     description: 'Desenvolvimento físico e social para os pequenos campeões.',
     icon: <Baby size={32} />,
     color: 'from-green-600 to-green-900',
-    image: modalityGroupImages['kids']
+    image: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1000&auto=format&fit=crop'
   },
   { 
     id: 'special', 
@@ -87,7 +86,7 @@ const groupDefinitions = [
     description: 'Atividades exclusivas para flexibilidade, força e expressão corporal.',
     icon: <Star size={32} />,
     color: 'from-purple-600 to-purple-900',
-    image: modalityGroupImages['special']
+    image: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1000&auto=format&fit=crop'
   },
   { 
     id: 'aquatic', 
@@ -95,7 +94,7 @@ const groupDefinitions = [
     description: 'Exercícios de baixo impacto e alta eficiência dentro da água.',
     icon: <Waves size={32} />,
     color: 'from-cyan-600 to-cyan-900',
-    image: modalityGroupImages['aquatic']
+    image: 'https://images.unsplash.com/photo-1519315901367-f34ff9154487?q=80&w=1000&auto=format&fit=crop'
   },
 ];
 

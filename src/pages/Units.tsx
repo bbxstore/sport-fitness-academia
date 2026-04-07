@@ -108,10 +108,11 @@ const Units = () => {
                     {/* Espaço para Imagem */}
                     <div className="h-52 overflow-hidden relative">
                       <img 
-                        src={unit.image} 
+                        src={`https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop&sig=${unit.id}`} 
                         alt={unit.name} 
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                              />
+                        referrerPolicy="no-referrer"
+                      />
                       <div className="absolute top-4 left-4 bg-red-600 text-white text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
                         Unidade Ativa
                       </div>
