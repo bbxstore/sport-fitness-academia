@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { MODALITIES, UNITS } from '../data';
+import infantilCover from '../assets/Infantil.png';
 
 const iconMap: Record<string, React.ReactNode> = {
   Dumbbell: <Dumbbell size={24} />,
@@ -78,7 +79,7 @@ const groupDefinitions = [
     description: 'Desenvolvimento físico e social para os pequenos campeões.',
     icon: <Baby size={32} />,
     color: 'from-green-600 to-green-900',
-    image: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1000&auto=format&fit=crop'
+    image: infantilCover
   },
   { 
     id: 'special', 
