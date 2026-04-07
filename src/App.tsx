@@ -28,56 +28,47 @@ import Contact from './pages/Contact';
 import Schedules from './pages/Schedules';
 import Pricing from './pages/Pricing';
 import { UNITS, MODALITIES, Unit, Modality } from './data';
+import bullLogo from './assets/bull.png';
 
 // --- Components ---
 
 const BrandLogo: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> = ({ className = "", size = 'md' }) => {
   const sizes = {
     sm: {
-      container: "h-8 md:h-9",
-      icon: "p-1.5 rounded-lg",
-      iconSize: "w-4 h-4",
-      text: "text-base",
-      subtext: "text-[6px]"
+      wrapper: "gap-2.5",
+      image: "h-8 w-auto",
+      title: "text-base",
+      subtext: "text-[6px] tracking-[0.35em]"
     },
     md: {
-      container: "h-10 md:h-11",
-      icon: "p-2 md:p-2.5 rounded-xl",
-      iconSize: "w-5 h-5 md:w-6 md:h-6",
-      text: "text-lg md:text-xl",
-      subtext: "text-[7px] md:text-[8px]"
+      wrapper: "gap-3",
+      image: "h-11 md:h-12 w-auto",
+      title: "text-xl md:text-2xl",
+      subtext: "text-[7px] md:text-[8px] tracking-[0.42em]"
     },
     lg: {
-      container: "h-12 md:h-14",
-      icon: "p-3 rounded-2xl",
-      iconSize: "w-6 h-6 md:w-7 md:h-7",
-      text: "text-2xl md:text-3xl",
-      subtext: "text-[10px]"
+      wrapper: "gap-4",
+      image: "h-14 md:h-16 w-auto",
+      title: "text-3xl md:text-4xl",
+      subtext: "text-[9px] md:text-[10px] tracking-[0.42em]"
     }
   };
 
   const current = sizes[size];
 
   return (
-    <div className={`flex items-center gap-3 md:gap-4 ${className}`}>
-      {/* Logo Image/Icon Container */}
-      <div className={`flex-shrink-0 flex items-center justify-center ${current.container} w-auto aspect-square md:aspect-auto min-w-[32px] md:min-w-[44px] max-w-[140px] md:max-w-[200px]`}>
-        {/* 
-            FUTURE REPLACEMENT:
-            Replace the div below with:
-            <img src="/logo-oficial.png" alt="Sport Fitness" className="h-full w-auto object-contain" />
-        */}
-        <div className={`bg-primary ${current.icon} shadow-lg shadow-primary/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105`}>
-          <Dumbbell className={`text-white ${current.iconSize}`} />
-        </div>
-      </div>
+    <div className={`flex items-center ${current.wrapper} ${className}`}>
+      <img
+        src={bullLogo}
+        alt="Sport Fitness"
+        className={`${current.image} object-contain flex-shrink-0 drop-shadow-[0_0_18px_rgba(225,29,72,0.18)]`}
+      />
 
-      {/* Brand Text Container */}
-      <div className="flex flex-col justify-center border-l border-white/10 pl-3 md:pl-4">
-        <span className={`${current.text} font-display font-black tracking-tighter uppercase leading-none`}>
+      <div className="flex flex-col justify-center min-w-0">
+        <span className={`${current.title} font-display font-black tracking-tighter uppercase leading-none whitespace-nowrap`}>
           Sport <span className="text-primary">Fitness</span>
         </span>
-        <span className={`${current.subtext} font-black uppercase tracking-[0.4em] text-white/20 leading-none mt-1.5 md:mt-2 hidden sm:block`}>
+        <span className={`${current.subtext} font-black uppercase text-white/30 leading-none mt-1 hidden sm:block whitespace-nowrap`}>
           Rede de Academias
         </span>
       </div>
@@ -112,14 +103,14 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-xl border-b border-white/5 transition-all duration-500">
-      <div className="max-w-7xl mx-auto px-4 h-16 md:h-18 flex items-center justify-between">
-        <Link to="/" className="group py-1 transition-transform duration-300 active:scale-95">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-dark/85 backdrop-blur-xl border-b border-white/5 transition-all duration-500">
+      <div className="max-w-7xl mx-auto px-4 md:px-5 h-18 md:h-20 flex items-center justify-between gap-4">
+        <Link to="/" className="group flex-shrink-0 transition-transform duration-300 active:scale-95 min-w-0">
           <BrandLogo size="md" />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2 flex-shrink-0">
           {navItems.map((item) => (
             <Link
               key={item.path}

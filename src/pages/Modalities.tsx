@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { MODALITIES, UNITS } from '../data';
-import infantilCover from '../assets/Infantil.png';
+import infantilCover from '../assets/infantil-cover.png';
 
 const iconMap: Record<string, React.ReactNode> = {
   Dumbbell: <Dumbbell size={24} />,
